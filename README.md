@@ -22,9 +22,9 @@ Each collection's set of proofs is in its own directory. These proofs are static
 | annas_music_with_embedded_meta | ~86M | SHA-256 | 4 | 2025-12-27 | Source database |
 | arxiv_papers | ~7.29M | MD5 | 3 | 2026-10-01 | Source database |
 | [common_crawl_blocks](https://github.com/project-timestamper/timestamper-commoncrawl) | ~134M | SHA-256 | — | 2026-09-26 | Computed |
-| epo_patents | ~7.01M | SHA-256 | 3 | 2026-09-09 | Computed |
+| [epo_patents](https://github.com/project-timestamper/timestamper2) | ~7.01M | SHA-256 | 3 | 2026-09-09 | Computed |
 | gutenberg_books | ~72K | SHA-256 | 2 | 2024-09-19 | Computed |
-| github_repos | ~2.87M | SHA-1 | 3 | 2026-10-10 | Commit digests |
+| [github_repos](https://github.com/project-timestamper/timestamper2) | ~2.87M | SHA-1 | 3 | 2026-10-10 | Commit digests |
 | human_genome_variants | ~5.4K | SHA-256 | 1 | 2026-09-14 | Computed |
 | libgen_fiction | ~3.03M | SHA-256 | 3 | 2024-09-16 | Source database |
 | libgen_nonfiction | ~4.37M | SHA-256 | 3 | 2024-09-16 | Source database |
@@ -121,18 +121,18 @@ Typical verify traffic is a few small requests on the order of **~0.4 MB** (hash
 
 ## GitHub repo verification
 
-The `github_repos` collection attests default-branch tip commits as of a cutoff time **D**, published in `docs/github_repos/github_until.txt`.
+The `github_repos` collection attests default-branch tip commits as of a cutoff time **D**. The files are in [timestamper2](https://github.com/project-timestamper/timestamper2) at `docs/github_repos/`, and the hosted copies are under `https://project-timestamper.github.io/timestamper2/github_repos/`. The cutoff is published in `github_until.txt`.
 
 To verify that a repository’s history includes an attested tip:
 
-1. Read **D** from `docs/github_repos/github_until.txt` (also attested as `github_until.txt.ots`).
+1. Read **D** from `github_until.txt` (also attested as `github_until.txt.ots`).
 2. Clone the repository and check out its default branch.
 3. Find the most recent commit on that branch with committer date at or before **D**:
    ```
    git log -1 --before=<D> --format=%H
    ```
    Call that commit digest *C*.
-4. Look up *C* in `docs/github_repos` using the general [Verification](#verification) steps (SHA-1, prefix size 3).
+4. Look up *C* in `docs/github_repos` in timestamper2 using the general [Verification](#verification) steps (SHA-1, prefix size 3).
 
 If *C* is present and the `.ots` proof verifies, that commit—and therefore that snapshot of the project’s default-branch history—existed by the attested time.
 
