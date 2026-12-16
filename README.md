@@ -21,10 +21,12 @@ Each collection's set of proofs is in its own directory. These proofs are static
 | annas_music | ~86M | SHA-256 | 4 | 2025-12-27 | Source database |
 | annas_music_with_embedded_meta | ~86M | SHA-256 | 4 | 2025-12-27 | Source database |
 | arxiv_papers | ~7.29M | MD5 | 3 | 2026-10-01 | Source database |
-| [common_crawl_blocks](https://github.com/project-timestamper/timestamper-commoncrawl) | ~134M | SHA-256 | — | 2026-09-26 | Computed |
-| [epo_patents](https://github.com/project-timestamper/timestamper2) | ~7.01M | SHA-256 | 3 | 2026-09-09 | Computed |
+| [common_crawl_blocks](https://github.com/project-timestamper/timestamper-commoncrawl/tree/main/docs/common_crawl_blocks) | ~134M | SHA-256 | — | 2026-09-26 | Computed |
+| [epo_patents](https://github.com/project-timestamper/timestamper2/tree/main/docs/epo_patents) | ~7.01M | SHA-256 | 3 | 2026-09-09 | Computed |
 | gutenberg_books | ~72K | SHA-256 | 2 | 2024-09-19 | Computed |
-| [github_repos](https://github.com/project-timestamper/timestamper2) | ~2.87M | SHA-1 | 3 | 2026-10-10 | Commit digests |
+| [github_repos](https://github.com/project-timestamper/timestamper2/tree/main/docs/github_repos) | ~2.87M | SHA-1 | 3 | 2026-10-10 | Commit digests |
+| [hugging_face_datasets](https://github.com/project-timestamper/timestamper2/tree/main/docs/hugging_face_datasets) | ~1.18M | SHA-1 | 3 | 2026-12-15 | Commit digests |
+| [hugging_face_models](https://github.com/project-timestamper/timestamper2/tree/main/docs/hugging_face_models) | ~3.33M | SHA-1 | 3 | 2026-12-15 | Commit digests |
 | human_genome_variants | ~5.4K | SHA-256 | 1 | 2026-09-14 | Computed |
 | libgen_fiction | ~3.03M | SHA-256 | 3 | 2024-09-16 | Source database |
 | libgen_nonfiction | ~4.37M | SHA-256 | 3 | 2024-09-16 | Source database |
@@ -32,8 +34,9 @@ Each collection's set of proofs is in its own directory. These proofs are static
 | openrxiv_preprints | ~13.6M | SHA-256 | 4 | 2026-10-14 | Computed |
 | pdb_files | ~4.73M | SHA-256 | 3 | 2026-09-26 | Computed |
 | scihub_articles | ~85.1M | MD5 | 4 | 2024-10-11 | Source database |
+| [software_heritage](https://github.com/project-timestamper/timestamper-softwareheritage/tree/main/docs/software_heritage) | ~417.5M | SHA-1 | 4 | 2026-12-15 | Source database |
 | tpb_movies | ~822K | SHA-1 | 3 | 2024-09-19 | Infohashes |
-| [uspto_patents](https://github.com/project-timestamper/timestamper2) | ~14.2M | SHA-256 | 4 | 2026-10-21 | Computed |
+| [uspto_patents](https://github.com/project-timestamper/timestamper2/tree/main/docs/uspto_patents) | ~14.2M | SHA-256 | 4 | 2026-10-21 | Computed |
 | wikiart_works | ~192K | SHA-256 | 2 | 2025-02-27 | Computed |
 | yts_movies | ~135K | SHA-1 | 3 | 2024-09-19 | Infohashes |
 
@@ -42,7 +45,7 @@ Hash source indicates how the digests were obtained:
 - *Source database*: digests computed by source
 - *Infohashes*: digests extracted from torrent links
 - *Torrent metadata*: content digests extracted from torrent file lists
-- *Commit digests*: default-branch tip commit IDs (as of a published cutoff) from GitHub
+- *Commit digests*: default-branch tip commit IDs (as of a published cutoff) from GitHub and Hugging Face
 
 In each case, hash lists containing these digests were the files submitted to OpenTimestamps for timestamping.
 
@@ -71,7 +74,7 @@ Automated tools for verification are at https://github.com/project-timestamper/s
 
 ## Common Crawl index proofs
 
-Common Crawl’s monthly CDXJ index is too large to store digests in this repository. Those proofs live in a separate repo: [timestamper-commoncrawl](https://github.com/project-timestamper/timestamper-commoncrawl).
+Common Crawl’s monthly CDXJ index is too large to store digests in this repository. Those proofs live in a separate repo: [timestamper-commoncrawl](https://github.com/project-timestamper/timestamper-commoncrawl/tree/main/docs/common_crawl_blocks).
 
 The Common Crawl CDXJ index is structured hierarchically. A single page capture is represented by an index line, containing a URL and a SHA-1 digest of the content. Up to 3000 index lines are concatenated together in a ZipNum block. A few thousand (on average) ZipNum blocks are concatenated in a gzipped shard file. Each crawl (representing captures obtained on a given month) contains 300 shards. At the time of writing, 128 crawls made up the whole collection.
 
@@ -121,7 +124,7 @@ Typical verify traffic is a few small requests on the order of **~0.4 MB** (hash
 
 ## GitHub repo verification
 
-The `github_repos` collection attests default-branch tip commits as of a cutoff time **D**. The files are in [timestamper2](https://github.com/project-timestamper/timestamper2) at `docs/github_repos/`, and the hosted copies are under `https://project-timestamper.github.io/timestamper2/github_repos/`. The cutoff is published in `github_until.txt`.
+The `github_repos` collection attests default-branch tip commits as of a cutoff time **D**. The files are in [docs/github_repos](https://github.com/project-timestamper/timestamper2/tree/main/docs/github_repos), and the hosted copies are under `https://project-timestamper.github.io/timestamper2/github_repos/`. The cutoff is published in `github_until.txt`.
 
 To verify that a repository’s history includes an attested tip:
 
@@ -135,4 +138,21 @@ To verify that a repository’s history includes an attested tip:
 4. Look up *C* in `docs/github_repos` in timestamper2 using the general [Verification](#verification) steps (SHA-1, prefix size 3).
 
 If *C* is present and the `.ots` proof verifies, that commit—and therefore that snapshot of the project’s default-branch history—existed by the attested time.
+
+## Hugging Face verification
+
+`hugging_face_models` and `hugging_face_datasets` attest the default-branch tip of each public model and dataset repository as of a cutoff time **D**. The files are in [docs/hugging_face_models](https://github.com/project-timestamper/timestamper2/tree/main/docs/hugging_face_models) and [docs/hugging_face_datasets](https://github.com/project-timestamper/timestamper2/tree/main/docs/hugging_face_datasets). Hosted copies are under `https://project-timestamper.github.io/timestamper2/hugging_face_models/` and `https://project-timestamper.github.io/timestamper2/hugging_face_datasets/`. Each directory publishes its cutoff as `hugging_face_models_until.txt` or `hugging_face_datasets_until.txt`.
+
+To verify that a repository’s history includes an attested tip:
+
+1. Read **D** from that collection’s `*_until.txt` (also attested as `*_until.txt.ots`).
+2. Clone the repository with Git LFS smudge skipped, so the clone contains commit history and pointer files rather than the weight files. Models are `https://huggingface.co/<repo>`. Datasets are `https://huggingface.co/datasets/<repo>`.
+3. Check out the default branch and find the most recent commit with committer date at or before **D**:
+   ```
+   git log -1 --before=<D> --format=%H
+   ```
+   Call that commit digest *C*.
+4. Look up *C* in the matching `docs/hugging_face_*` directory in timestamper2 using the general [Verification](#verification) steps (SHA-1, prefix size 3).
+
+If *C* is present and the `.ots` proof verifies, that commit existed by the attested time. For a large file, the tree records a Git LFS pointer whose text contains `oid sha256:…`. That SHA-256 is the digest of the file bytes.
 
