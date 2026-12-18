@@ -37,7 +37,7 @@ Each collection's set of proofs is in its own directory. These proofs are static
 | [software_heritage](https://github.com/project-timestamper/timestamper-softwareheritage/tree/main/docs/software_heritage) | ~417.5M | SHA-1 | 4 | 2026-12-15 | Source database |
 | tpb_movies | ~822K | SHA-1 | 3 | 2024-09-19 | Infohashes |
 | [uspto_patents](https://github.com/project-timestamper/timestamper2/tree/main/docs/uspto_patents) | ~14.2M | SHA-256 | 4 | 2026-10-21 | Computed |
-| [wayback_cdx](https://github.com/project-timestamper/timestamper-wayback/tree/main/docs/wayback_cdx) | ~23.3M | SHA-1 | 4 | 2026-11-20 | Source database |
+| [wayback_cdx_map](https://github.com/project-timestamper/timestamper-waybackmachine/tree/main/docs/wayback_cdx_map) | ~23.3M | SHA-256, SHA-1 | 4 | 2026-12-05 | Source database |
 | wikiart_works | ~192K | SHA-256 | 2 | 2025-02-27 | Computed |
 | yts_movies | ~135K | SHA-1 | 3 | 2024-09-19 | Infohashes |
 
